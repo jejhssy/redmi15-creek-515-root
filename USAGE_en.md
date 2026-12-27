@@ -15,7 +15,7 @@ No bootloader unlock, no flashing, no partition changes. **Temporary root — lo
 4. Tap "一键提权" and wait (10–90 s). On success it shows uid=0; `su -c id` works.
 5. On failure, share the debug log ZIP from the Features page.
 
-APK: `apk/redmi15_root.apk` (3.0 MB, package `com.wmdhs.redmi15`, md5 `a2f43d1de2fae3ef7bbfa82ee21b3620`).
+APK: `apk/redmi15_root.apk` (3.0 MB, English UI, v1.1.0, package `com.wmdhs.redmi15`, md5 `6b05659bcae62902b7b32fe67b353435`).
 Same mechanism as the PC version: the app runs the embedded `mi_redmi15_root` as shell (uid 2000)
 through Shizuku (`mkprofile auto` then `run`), and pushes/loads the manager LKM.
 
