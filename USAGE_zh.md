@@ -6,6 +6,18 @@
 漏洞：**CVE-2026-99235**（tracefs hist `field_var` UAF → static_call 8 字节写）
 免解 BL、不刷机、不改分区；**临时 root，重启失效**。
 
+## 零、安卓 APK（不用电脑，Shizuku 无线调试授权，English UI）
+
+1. 手机上装好 **Shizuku**，按提示在「无线调试」里启动服务（Android 11+ 全程无线）。
+2. 安装 **`redmi15_root.apk`**（应用名「Redmi 15 Root」，v1.1.0 英文界面），打开后允许 Shizuku 权限。
+3. 手机上需已装一个管理器（SukiSU / KernelSU 等，按签名识别）；App 会自动选中
+   `Redmi 15 (creek)-5.15.211-...` 这个内置 profile。
+4. 点「One-tap root（一键提权）」，约 10~90 秒。成功后弹窗提示 uid=0，`su -c id` 可用。
+5. 失败时在 Features 页分享调试日志 ZIP 发回来。
+
+APK：`apk/redmi15_root.apk`（3.0 MB，English UI v1.1.0，包名 `com.wmdhs.redmi15`，md5 `6b05659bcae62902b7b32fe67b353435`）
+原理同 PC 版：App 通过 Shizuku 以 shell(uid 2000) 运行内嵌 `mi_redmi15_root`（先 `mkprofile auto` 再 `run`），并推送/装载管理器 LKM。
+
 ## 一、最省事：Windows 双击
 
 1. 手机开「开发者选项 → USB 调试」，USB 连电脑，手机上点允许调试。
