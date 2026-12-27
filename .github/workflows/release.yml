@@ -15,7 +15,8 @@ jobs:
           rm -rf pkg && mkdir -p pkg
           cp -r README.md README_en.md LICENSE LICENSES NOTICE.md USAGE_zh.md USAGE_en.md build.sh \
                 mi_redmi15_root redmi15.profile kernelsu-332.ko ksud ksu.apk \
-                redmi15_root.bat redmi15_diag.bat src pkg/
+                redmi15_root.bat redmi15_diag.bat apk/redmi15_root.apk src pkg/
+          cp apk/redmi15_root.apk pkg/redmi15_root.apk
           (cd pkg && zip -qr "../redmi15-creek-515-root-${TAG}.zip" .)
       - name: Create release
         env:
@@ -27,4 +28,4 @@ jobs:
           NOTES
           gh release create "$TAG" --title "Redmi 15 (creek) 5.15 root $TAG" --notes-file notes.md \
             mi_redmi15_root redmi15.profile kernelsu-332.ko ksud ksu.apk \
-            redmi15_root.bat redmi15_diag.bat USAGE_zh.md USAGE_en.md "redmi15-creek-515-root-${TAG}.zip"
+            redmi15_root.bat redmi15_diag.bat USAGE_zh.md USAGE_en.md apk/redmi15_root.apk "redmi15-creek-515-root-${TAG}.zip"
