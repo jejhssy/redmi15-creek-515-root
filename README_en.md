@@ -69,6 +69,7 @@ mi_redmi15_root        exploit engine (aarch64 static, CVE-2026-99235 scheme)
 redmi15.profile        per-device profile (generated from boot.img with bootsym)
 kernelsu-332.ko        KernelSU 3.3.2 GKI android13-5.15 LKM (relinked by the engine to this kernel)
 ksud / ksu.apk         KernelSU userspace / manager 3.3.1
+apk/redmi15_root.apk   Android app (Shizuku over wireless debugging, runs on the phone)
 redmi15_root.bat       Windows one-click root
 redmi15_diag.bat       Windows log collector (runs only the safe mkprofile)
 USAGE_en.md / USAGE_zh.md   detailed notes (vulnerability check, mechanism, FAQ)

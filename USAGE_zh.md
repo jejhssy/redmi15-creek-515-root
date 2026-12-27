@@ -55,6 +55,7 @@ adb shell 'cd /data/local/tmp && \
 | `redmi15.profile` | 本机 profile（bootsym 从 boot.img 推出来的全部符号 + 14 个 slide 锚点 + 286 个模块导入符号） |
 | `kernelsu-332.ko` | KernelSU 3.3.2 内核模块（GKI android13-5.15，引擎会按本机 vermagic + 符号重链接） |
 | `ksud` / `ksu.apk` | KernelSU 用户态 / 管理器 APK（v3.3.1） |
+| `redmi15_root.apk` | 安卓 App（Shizuku 授权后手机端直接跑，不用电脑） |
 | `redmi15_root.bat` | Windows 一键提权 |
 | `redmi15_diag.bat` | 诊断抓日志（只跑安全的 `mkprofile auto`，不触发 UAF） |
 

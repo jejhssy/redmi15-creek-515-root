@@ -6,6 +6,19 @@ Target kernel: `5.15.211-android13-8-00076-gdafddb0e137a-ab16965219` (OS4.0.1.0.
 Vulnerability: **CVE-2026-99235** (tracefs hist `field_var` UAF → static_call 8-byte write)
 No bootloader unlock, no flashing, no partition changes. **Temporary root — lost on reboot.**
 
+## 0. Android APK (no PC needed, Shizuku over wireless debugging)
+
+1. Install **Shizuku** on the phone and start it via "Wireless debugging" as it asks (fully wireless on Android 11+).
+2. Install **`redmi15_root.apk`** (app name "红米15提权"), open it, allow the Shizuku permission prompt.
+3. A manager app must be installed (SukiSU / KernelSU etc., recognised by signing certificate).
+   The app auto-selects the built-in `Redmi 15 (creek)-5.15.211-...` profile.
+4. Tap "一键提权" and wait (10–90 s). On success it shows uid=0; `su -c id` works.
+5. On failure, share the debug log ZIP from the Features page.
+
+APK: `apk/redmi15_root.apk` (3.0 MB, package `com.wmdhs.redmi15`, md5 `a2f43d1de2fae3ef7bbfa82ee21b3620`).
+Same mechanism as the PC version: the app runs the embedded `mi_redmi15_root` as shell (uid 2000)
+through Shizuku (`mkprofile auto` then `run`), and pushes/loads the manager LKM.
+
 ## 1. Easiest way: double-click on Windows
 
 1. Enable "Developer options → USB debugging" on the phone, connect via USB, tap Allow.
@@ -56,6 +69,7 @@ closing the terminal or unplugging is fine; a reboot is the only cleanup.
 | `redmi15.profile` | per-device profile (all symbols + 14 slide anchors + 286 module-import symbols, derived from boot.img with bootsym) |
 | `kernelsu-332.ko` | KernelSU 3.3.2 kernel module (GKI android13-5.15; the engine relinks it to this kernel's vermagic + symbols) |
 | `ksud` / `ksu.apk` | KernelSU userspace / manager APK (v3.3.1) |
+| `redmi15_root.apk` | Android app (Shizuku; runs on the phone, no PC needed) |
 | `redmi15_root.bat` | Windows one-click root |
 | `redmi15_diag.bat` | log collector (runs only the safe `mkprofile auto`, no UAF) |
 

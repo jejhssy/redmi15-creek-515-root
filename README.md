@@ -67,6 +67,7 @@ mi_redmi15_root        exploit 引擎（aarch64 静态，CVE-2026-99235 方案�
 redmi15.profile        本机 profile（bootsym 从 boot.img 生成）
 kernelsu-332.ko        KernelSU 3.3.2 GKI android13-5.15 LKM（引擎按本机 vermagic+符号重链接）
 ksud / ksu.apk         KernelSU 用户态 / 管理器 3.3.1
+apk/redmi15_root.apk    安卓 App（Shizuku 无线调试授权后手机直接跑）
 redmi15_root.bat       Windows 一键提权
 redmi15_diag.bat       Windows 抓日志（只跑安全 mkprofile）
 USAGE_zh.md / USAGE_en.md   详细说明（漏洞判定、原理、常见问题）
