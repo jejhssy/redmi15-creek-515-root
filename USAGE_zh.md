@@ -1,5 +1,7 @@
 # 红米 15（creek）OS4.0.1.0 临时 root（CVE-2026-99235）
 
+**简体中文** | [English](USAGE_en.md)
+
 目标内核：`5.15.211-android13-8-00076-gdafddb0e137a-ab16965219`（OS4.0.1.0.XBOMIXM，高通 holi/khaje 平台）
 漏洞：**CVE-2026-99235**（tracefs hist `field_var` UAF → static_call 8 字节写）
 免解 BL、不刷机、不改分区；**临时 root，重启失效**。

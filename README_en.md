@@ -71,7 +71,7 @@ kernelsu-332.ko        KernelSU 3.3.2 GKI android13-5.15 LKM (relinked by the en
 ksud / ksu.apk         KernelSU userspace / manager 3.3.1
 redmi15_root.bat       Windows one-click root
 redmi15_diag.bat       Windows log collector (runs only the safe mkprofile)
-USAGE_zh.md            detailed notes (vulnerability check, mechanism, FAQ)
+USAGE_en.md / USAGE_zh.md   detailed notes (vulnerability check, mechanism, FAQ)
 src/                   engine source (juzi-spin from wmdhs12138/CVE-2026-99235-vivo-5.15.197)
 build.sh               NDK build for mi_redmi15_root
 ```

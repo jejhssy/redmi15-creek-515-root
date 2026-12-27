@@ -17,7 +17,7 @@
 > **CVE-2026-43499**（futex PI，5.10 ghostlock 用的）和 **CVE-2026-98260**
 > （exec + POSIX CPU timer，Pad 7 6.1 用的）都已被厂商回补修复（反汇编确认），
 > 而 **CVE-2026-99235** 的修复在 5.15.224 之后，本机 5.15.211 仍存在（BTF 里
-> `field_var_hist` 仍是未修布局 `{hist_data, cmd}` 16 字节）。详见 `USAGE_zh.md`。
+> `field_var_hist` 仍是未修布局 `{hist_data, cmd}` 16 字节）。详见 `USAGE_zh.md` / `USAGE_en.md`。
 
 ## 用法（Windows）
 
@@ -69,7 +69,7 @@ kernelsu-332.ko        KernelSU 3.3.2 GKI android13-5.15 LKM（引擎按本机 v
 ksud / ksu.apk         KernelSU 用户态 / 管理器 3.3.1
 redmi15_root.bat       Windows 一键提权
 redmi15_diag.bat       Windows 抓日志（只跑安全 mkprofile）
-USAGE_zh.md            详细说明（漏洞判定、原理、常见问题）
+USAGE_zh.md / USAGE_en.md   详细说明（漏洞判定、原理、常见问题）
 src/                   引擎源码（wmdhs12138/CVE-2026-99235-vivo-5.15.197 的 juzi-spin）
 build.sh               NDK 编译 mi_redmi15_root
 ```
