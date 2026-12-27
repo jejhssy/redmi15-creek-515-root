@@ -12,7 +12,7 @@ partition changes. **Temporary root — lost on reboot.**
 | System | OS4.0.1.0.XBOMIXM (Android 13, security patch 2026-12-01) |
 | Vulnerability | **CVE-2026-99235** (tracefs hist `field_var` UAF → static_call 8-byte write) |
 | Result | fake cred `uid=0` + full caps; loads the KernelSU LKM (`kernelsu-332.ko`) → `/system/bin/su` |
-| Status | not verified on a real device yet (first release, profile derived from boot.img) |
+| Status | **Verified on device** (Redmi 15 / OS4.0.1.0 / KernelSU: all 7 steps ✓, 6.57 s total, `su` → `u:r:ksu:s0`, Enforcing) |
 
 > Why not the older exploits: this 5.15.211 kernel already has vendor backports for
 > **CVE-2026-43499** (futex PI, used by 5.10 ghostlock) and **CVE-2026-98260**

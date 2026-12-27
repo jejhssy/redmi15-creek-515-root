@@ -11,7 +11,7 @@
 | 系统 | OS4.0.1.0.XBOMIXM（Android 13，security patch 2026-12-01） |
 | 漏洞 | **CVE-2026-99235**（tracefs hist `field_var` UAF → static_call 8 字节写） |
 | 效果 | fake cred `uid=0` + 全 caps；装载 KernelSU LKM（`kernelsu-332.ko`）→ `/system/bin/su` |
-| 状态 | 未实机验证（首版，按 boot.img 推导 profile；欢迎回报日志） |
+| 状态 | **已实机验证**（Redmi 15 / OS4.0.1.0 / KernelSU：7 步全 ✓，总耗时 6.57 s，`su` → `u:r:ksu:s0`、Enforcing） |
 
 > 为什么不是 5.10 / 6.1 那两个：这台 5.15.211 的内核里
 > **CVE-2026-43499**（futex PI，5.10 ghostlock 用的）和 **CVE-2026-98260**
