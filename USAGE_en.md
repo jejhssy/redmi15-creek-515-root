@@ -9,7 +9,7 @@ No bootloader unlock, no flashing, no partition changes. **Temporary root — lo
 ## 0. Android APK (no PC needed, Shizuku over wireless debugging)
 
 1. Install **Shizuku** on the phone and start it via "Wireless debugging" as it asks (fully wireless on Android 11+).
-2. Install **`redmi15_root.apk`** (app name "红米15提权"), open it, allow the Shizuku permission prompt.
+2. Install **`redmi15_root.apk`** (app name "Redmi 15 Root"), open it, allow the Shizuku permission prompt.
 3. A manager app must be installed (SukiSU / KernelSU etc., recognised by signing certificate).
    The app auto-selects the built-in `Redmi 15 (creek)-5.15.211-...` profile.
 4. Tap "一键提权" and wait (10–90 s). On success it shows uid=0; `su -c id` works.
