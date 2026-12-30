@@ -14,12 +14,6 @@ partition changes. **Temporary root — lost on reboot.**
 | Result | fake cred `uid=0` + full caps; loads the KernelSU LKM (`kernelsu-332.ko`) → `/system/bin/su` |
 | Status | **Verified on device** (Redmi 15 / OS4.0.1.0 / KernelSU: all 7 steps ✓, 6.57 s total, `su` → `u:r:ksu:s0`, Enforcing) |
 
-> Why not the older exploits: this 5.15.211 kernel already has vendor backports for
-> **CVE-2026-43499** (futex PI, used by 5.10 ghostlock) and **CVE-2026-98260**
-> (exec + POSIX CPU timer, used by Pad 7 6.1) — confirmed by disassembly.
-> **CVE-2026-99235** was fixed only in 5.15.224, so 5.15.211 is still vulnerable
-> (BTF still has the unpatched `field_var_hist {hist_data, cmd}` 16-byte layout).
-
 ## Usage (Windows)
 
 1. Enable Developer options → USB debugging on the phone, connect via USB, allow ADB.

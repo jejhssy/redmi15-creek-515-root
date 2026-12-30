@@ -81,26 +81,10 @@ b7b87ee9dc0e57a393a28d88055e06fa  ksud
 c8d438ea5948522bfb5911da6ff3d91e  ksu.apk
 ```
 
-## 四、为什么是这个漏洞（boot 核对结果）
+## 四、内核
 
-`boot.img`（`OS4.0.1.0.XBOMIXM/root_files/boot.img`）：
-
-- `ANDROID!` v4，kernel_size = 0x2d70a00（47,647,232），内核为**未压缩 ARM64 Image**
-- 内核版本：`5.15.211-android13-8-00076-gdafddb0e137a-ab16965219`
-- vendor_boot cmdline：`mtdoops.fingerprint=creek:13/OS4.0.1.0.XBOMIXM:user` → 设备 `creek`，build `OS4.0.1.0.XBOMIXM`
-- 与 `OS4.0.1.0.XBOMIXM.txt` 里的 `kernel_version` / `pre-device` / `post-build-incremental` 完全一致 ✅
-
-两个旧漏洞在这个内核里都已修掉（反汇编确认）：
-
-- **CVE-2026-43499**（futex PI，5.10 ghostlock 用的）：`remove_waiter` 已用 `waiter_task = waiter->task`
-  （`ldr x20,[x23,#0x30]` → `pi_lock` 0x884 / `pi_blocked_on` 0x8b0），不再是 `current`
-- **CVE-2026-98260**（exec + POSIX CPU timer，Pad 7 6.1 用的）：`begin_new_exec` 里的
-  `posix_cpu_timers_exit/exit_itimers/flush_itimer_signals` 已经挪到 `de_thread()` 之后、
-  `unshare_files/exec_mmap` 之前（即 acb03d388181 的修法）
-
-**CVE-2026-99235** 仍在：上游修复在 5.15.224，本机是 5.15.211；BTF 里 `field_var_hist`
-仍是未修复布局 `{hist_data, cmd}`（16 字节），且 `hist_trigger_data` 等 13 个结构体布局
-与 5.15.197 移植版完全一致（0x7e8 / event_file 0xe0 / field_var_hists 0x3d8 / ...）。
+- `creek` / `OS4.0.1.0.XBOMIXM`，内核 `5.15.211-android13-8-00076-gdafddb0e137a-ab16965219`
+- 漏洞：**CVE-2026-99235**
 
 ## 五、原理
 

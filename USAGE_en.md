@@ -83,28 +83,10 @@ b7b87ee9dc0e57a393a28d88055e06fa  ksud
 c8d438ea5948522bfb5911da6ff3d91e  ksu.apk
 ```
 
-## 4. Why this vulnerability (boot image verification)
+## 4. Kernel
 
-`boot.img` (`OS4.0.1.0.XBOMIXM/root_files/boot.img`):
-
-- `ANDROID!` v4, kernel_size = 0x2d70a00 (47,647,232), **uncompressed ARM64 Image**
-- Kernel version: `5.15.211-android13-8-00076-gdafddb0e137a-ab16965219`
-- vendor_boot cmdline: `mtdoops.fingerprint=creek:13/OS4.0.1.0.XBOMIXM:user` → device `creek`, build `OS4.0.1.0.XBOMIXM`
-- Matches `kernel_version` / `pre-device` / `post-build-incremental` in `OS4.0.1.0.XBOMIXM.txt` exactly ✅
-
-The two older exploits are **already fixed** in this kernel (verified by disassembly):
-
-- **CVE-2026-43499** (futex PI, used by 5.10 ghostlock): `remove_waiter` now uses
-  `waiter_task = waiter->task` (`ldr x20,[x23,#0x30]` → `pi_lock` 0x884 / `pi_blocked_on` 0x8b0),
-  no longer `current`
-- **CVE-2026-98260** (exec + POSIX CPU timer, used by Pad 7 6.1): in `begin_new_exec` the
-  `posix_cpu_timers_exit/exit_itimers/flush_itimer_signals` cleanup is already moved to right
-  after `de_thread()`, before `unshare_files/exec_mmap` (i.e. the acb03d388181 fix)
-
-**CVE-2026-99235** is still present: upstream fix landed in 5.15.224, this is 5.15.211; BTF still
-describes `field_var_hist` with the unpatched `{hist_data, cmd}` 16-byte layout, and all 13
-relevant structs (`hist_trigger_data` 0x7e8 / event_file 0xe0 / field_var_hists 0x3d8 / ...)
-match the 5.15.197 port exactly.
+- `creek` / `OS4.0.1.0.XBOMIXM`, kernel `5.15.211-android13-8-00076-gdafddb0e137a-ab16965219`
+- Exploit: **CVE-2026-99235**
 
 ## 5. How it works
 

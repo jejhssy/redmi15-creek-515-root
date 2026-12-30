@@ -13,12 +13,6 @@
 | 效果 | fake cred `uid=0` + 全 caps；装载 KernelSU LKM（`kernelsu-332.ko`）→ `/system/bin/su` |
 | 状态 | **已实机验证**（Redmi 15 / OS4.0.1.0 / KernelSU：7 步全 ✓，总耗时 6.57 s，`su` → `u:r:ksu:s0`、Enforcing） |
 
-> 为什么不是 5.10 / 6.1 那两个：这台 5.15.211 的内核里
-> **CVE-2026-43499**（futex PI，5.10 ghostlock 用的）和 **CVE-2026-98260**
-> （exec + POSIX CPU timer，Pad 7 6.1 用的）都已被厂商回补修复（反汇编确认），
-> 而 **CVE-2026-99235** 的修复在 5.15.224 之后，本机 5.15.211 仍存在（BTF 里
-> `field_var_hist` 仍是未修布局 `{hist_data, cmd}` 16 字节）。详见 `USAGE_zh.md` / `USAGE_en.md`。
-
 ## 用法（Windows）
 
 1. 手机开「开发者选项 → USB 调试」，USB 连电脑并授权。
@@ -79,9 +73,6 @@ build.sh               NDK 编译 mi_redmi15_root
 `trace_event_reg.cfi_jt`、`global_trace`、`named_triggers`、`trigger_hist_cmd`、`init_task`、
 `ok_to_free_tracepoints`、`selinux_state`）+ 6 个 `l2.*` + **286 个 `sym.*`**（kernelsu LKM
 246 个未定义导入全部可解析）+ `vermagic=...` + `helpers=0`。
-本机 BTF 的 `hist_trigger_data`(0x7e8, event_file 0xe0, field_var_hists 0x3d8, ...)、
-`trace_event_file`/`trace_event_call`/`tracepoint`/`event_trigger_data`/`cred`(0xb0, uid 0x4)/`task_struct`
-(cred 0x798, real_cred 0x790) 与引擎里 5.15.197 常量逐项一致。
 
 ## md5
 
